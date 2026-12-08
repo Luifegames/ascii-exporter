@@ -1,0 +1,12 @@
+build/
+build-linux/
+build-mac/
+dist/
+dist-linux/
+dist-mac/
+.tools-linux/
+.tools-mac/
+tools/mask/frames/
+tools/mask/render.log
+__pycache__/
+tools/mask/*.zip

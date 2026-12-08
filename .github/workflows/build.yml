@@ -1,0 +1,60 @@
+# Compila ASCII Renderer y ASCII Exporter para Linux (AppImage) y macOS (.dmg)
+# en los servidores de GitHub. Los archivos quedan en la pestaña "Actions" de cada
+# ejecucion (seccion "Artifacts"). Se lanza al subir cambios o a mano ("Run workflow").
+name: Build Linux & macOS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Dependencias del sistema
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libgl1-mesa-dev libxkbcommon-x11-0 libxcb-cursor0 \
+            libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 \
+            libxcb-shape0 libxcb-xinerama0 libfuse2 libpulse0 file
+
+      - name: Instalar Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          modules: 'qtmultimedia'
+          cache: true
+
+      - name: Compilar y empaquetar
+        run: QT_DIR="$QT_ROOT_DIR" ./build_linux.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-appimages
+          path: dist-linux/*.AppImage
+
+  macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Herramientas
+        run: brew install ninja
+
+      - name: Instalar Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          modules: 'qtmultimedia'
+          cache: true
+
+      - name: Compilar y empaquetar
+        run: QT_DIR="$QT_ROOT_DIR" ./build_mac.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-dmgs
+          path: dist-mac/*.dmg

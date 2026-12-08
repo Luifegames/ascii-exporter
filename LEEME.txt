@@ -1,0 +1,42 @@
+ASCII Renderer / ASCII Exporter - por Luife (version C++ / Qt 6)
+
+Convierte fotos y videos en arte ASCII en tiempo real.
+
+Formatos permitidos
+  - Fotos:  jpg, jpeg, png, bmp, gif, webp, tif
+  - Videos: mp4, mpg, avi, mkv, webm, mov, wmv, m4v
+
+Como usar
+  0. Al abrir se reproduce un video de demostracion (intro.mp4).
+  1. Abre o arrastra una foto o video a la ventana.
+  2. Elige los caracteres (de mas denso a menos denso), por defecto:  Ñ@#~9876543210?!abc;:+=-,._
+  3. Ajusta tamano de fuente, colores, brillo, contraste o "Invertir".
+  4. La vista previa se actualiza al instante (los videos se reproducen con sonido).
+
+ASCII Renderer (gratis): previsualiza imagenes y videos.
+                         Compra ASCII Exporter en https://luife.itch.io/ascii-exporter
+ASCII Exporter (pago):   ademas exporta a PNG, JPG, texto (.txt) y video MP4 con el audio original.
+                (la exportacion de video usa ffmpeg.exe y ffprobe.exe incluidos en la carpeta)
+
+Idiomas
+  La app usa el idioma de Windows (espanol, portugues, frances, aleman, italiano);
+  si no esta disponible, se muestra en ingles.
+
+Windows, macOS y Linux
+  - Windows: descomprime y ejecuta AsciiRenderer.exe / AsciiExporter.exe.
+  - macOS:   abre el .dmg y arrastra la app a Aplicaciones. La primera vez, clic derecho
+             sobre la app > Abrir (no esta firmada con un Developer ID de Apple).
+  - Linux:   da permiso de ejecucion al AppImage (chmod +x *.AppImage) y abrelo.
+
+Notas
+  - Para videos grandes, un tamano de fuente mayor exporta mas rapido.
+  - El video exportado puede pesar mas que el original.
+
+Si encuentras algun error no dudes en reportarlo. ¡Gracias por descargarlo!
+
+Creditos
+  El video de demostracion (intro.mp4) usa el modelo 3D:
+  This work is based on "V for Vendetta - Anonymous Mask"
+  (https://sketchfab.com/3d-models/v-for-vendetta-anonymous-mask-e8a690b21b864e49aab97fb773c8b39a)
+  by pixelAlp (https://sketchfab.com/pixelAlp) licensed under CC-BY-4.0
+  (http://creativecommons.org/licenses/by/4.0/)

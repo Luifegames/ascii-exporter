@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/">
+        <file>icon.png</file>
+        <file>style.qss</file>
+        <file>arrow.svg</file>
+    </qresource>
+</RCC>
