@@ -86,7 +86,16 @@ make_dmg() {  # make_dmg <Target> "<Nombre visible>" <pro 0|1>
     cp "$ROOT/README.txt" "$ROOT/LEEME.txt" "$stage/"
     ln -s /Applications "$stage/Applications"
     rm -f "$DIST/$name-macOS.dmg"
-    hdiutil create -volname "$display" -srcfolder "$stage" -ov -format UDZO "$DIST/$name-macOS.dmg"
+    # hdiutil a veces falla al azar en CI ("Resource busy"): se reintenta
+    local attempt
+    for attempt in 1 2 3 4 5; do
+        if hdiutil create -volname "$display" -srcfolder "$stage" -ov -format UDZO "$DIST/$name-macOS.dmg"; then
+            break
+        fi
+        if [ "$attempt" = 5 ]; then echo "hdiutil fallo 5 veces" >&2; exit 1; fi
+        echo ">> hdiutil fallo (intento $attempt), reintentando..."
+        sleep 5
+    done
 }
 
 make_dmg AsciiRenderer "ASCII Renderer" 0
