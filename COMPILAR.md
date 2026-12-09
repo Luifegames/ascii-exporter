@@ -45,6 +45,7 @@ El archivo `.github/workflows/build.yml` compila Linux y macOS en los servidores
 
 ## ffmpeg en macOS
 
-Si no defines `FFMPEG_DIR`, se descargan binarios estáticos de evermeet.cx, que son para
-Intel (en Apple Silicon funcionan con Rosetta). Para binarios nativos arm64, pon `ffmpeg` y
-`ffprobe` en una carpeta y ejecuta `FFMPEG_DIR=/esa/carpeta ./build_mac.sh`.
+Si no defines `FFMPEG_DIR`, se descargan los binarios estáticos de
+[ffmpeg.martin-riedl.de](https://ffmpeg.martin-riedl.de) para Apple Silicon e Intel y se unen
+con `lipo` en un binario universal. Para usar otros, pon `ffmpeg` y `ffprobe` en una carpeta
+y ejecuta `FFMPEG_DIR=/esa/carpeta ./build_mac.sh`.

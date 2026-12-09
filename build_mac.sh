@@ -6,7 +6,7 @@
 #   (brew install cmake ninja), python3.
 # Qt: si no defines QT_DIR, se descarga Qt automaticamente con aqtinstall.
 # ffmpeg: si no defines FFMPEG_DIR (carpeta con ffmpeg y ffprobe), se descargan
-#   binarios estaticos de evermeet.cx (Intel; en Apple Silicon corren con Rosetta).
+#   binarios estaticos de ffmpeg.martin-riedl.de y se unen en uno universal (arm64 + Intel).
 #
 # Uso:  ./build_mac.sh            (o QT_DIR=~/Qt/6.x/macos FFMPEG_DIR=~/ffmpeg ./build_mac.sh)
 set -euo pipefail
@@ -40,13 +40,24 @@ cmake --build "$BUILD" --parallel
 if [ -z "${FFMPEG_DIR:-}" ]; then
     FFMPEG_DIR="$TOOLS/ffmpeg"
     if [ ! -x "$FFMPEG_DIR/ffmpeg" ] || [ ! -x "$FFMPEG_DIR/ffprobe" ]; then
-        echo ">> Descargando ffmpeg estatico (evermeet.cx)..."
+        # Binarios estaticos de ffmpeg.martin-riedl.de para Apple Silicon (arm64) e Intel (amd64);
+        # se unen con lipo en un binario universal, igual que la app.
+        echo ">> Descargando ffmpeg estatico (ffmpeg.martin-riedl.de)..."
         mkdir -p "$FFMPEG_DIR"
-        curl -fL -o "$TOOLS/ffmpeg.zip"  https://evermeet.cx/ffmpeg/getrelease/zip
-        curl -fL -o "$TOOLS/ffprobe.zip" https://evermeet.cx/ffmpeg/getrelease/ffprobe/zip
-        unzip -o -q "$TOOLS/ffmpeg.zip"  -d "$FFMPEG_DIR"
-        unzip -o -q "$TOOLS/ffprobe.zip" -d "$FFMPEG_DIR"
-        chmod +x "$FFMPEG_DIR/ffmpeg" "$FFMPEG_DIR/ffprobe"
+        for tool in ffmpeg ffprobe; do
+            for arch in arm64 amd64; do
+                rm -rf "$TOOLS/$tool-$arch"
+                mkdir -p "$TOOLS/$tool-$arch"
+                curl -fL -o "$TOOLS/$tool-$arch.zip" \
+                    "https://ffmpeg.martin-riedl.de/redirect/latest/macos/$arch/release/$tool.zip"
+                unzip -o -q "$TOOLS/$tool-$arch.zip" -d "$TOOLS/$tool-$arch"
+            done
+            lipo -create "$(find "$TOOLS/$tool-arm64" -type f -name "$tool" | head -1)" \
+                         "$(find "$TOOLS/$tool-amd64" -type f -name "$tool" | head -1)" \
+                 -output "$FFMPEG_DIR/$tool"
+            chmod +x "$FFMPEG_DIR/$tool"
+        done
+        lipo -info "$FFMPEG_DIR/ffmpeg" "$FFMPEG_DIR/ffprobe"
     fi
 fi
 
