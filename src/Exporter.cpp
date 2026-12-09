@@ -12,7 +12,10 @@
 #include <QStandardPaths>
 #include <QStringConverter>
 #include <QTextStream>
+#include <algorithm>
 #include <cmath>
+#include <cstdlib>
+#include <utility>
 
 namespace {
 

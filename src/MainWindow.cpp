@@ -35,6 +35,7 @@
 #include <QVideoFrame>
 #include <QVideoSink>
 #include <QtConcurrent/QtConcurrentRun>
+#include <utility>
 
 namespace {
 
