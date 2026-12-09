@@ -8,6 +8,16 @@ set(CMAKE_AUTORCC ON)
 
 find_package(Qt6 REQUIRED COMPONENTS Widgets Multimedia Concurrent LinguistTools)
 
+# macOS: los SDK nuevos de Xcode ya no traen el framework AGL, pero Qt 6.8 lo sigue
+# enlazando ("ld: framework 'AGL' not found"). La app no lo usa: se quita de la lista.
+if(APPLE AND TARGET WrapOpenGL::WrapOpenGL)
+    get_target_property(_gl_libs WrapOpenGL::WrapOpenGL INTERFACE_LINK_LIBRARIES)
+    if(_gl_libs)
+        list(FILTER _gl_libs EXCLUDE REGEX "AGL")
+        set_target_properties(WrapOpenGL::WrapOpenGL PROPERTIES INTERFACE_LINK_LIBRARIES "${_gl_libs}")
+    endif()
+endif()
+
 # Codigo comun a ambas versiones
 set(COMMON_SOURCES
     src/main.cpp
